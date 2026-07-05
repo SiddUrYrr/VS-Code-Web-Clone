@@ -1,0 +1,357 @@
+@import '@vscode/codicons/dist/codicon.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================
+   VS Code Web Clone — Global Styles
+   ============================================ */
+
+:root {
+  /* Dark+ (default) */
+  --bg-titlebar: #181818;
+  --bg-activitybar: #181818;
+  --bg-sidebar: #181818;
+  --bg-editor: #1e1e1e;
+  --bg-tab-active: #1e1e1e;
+  --bg-tab-inactive: #2d2d30;
+  --bg-statusbar: #007acc;
+  --bg-panel: #1e1e1e;
+  --bg-dropdown: #252526;
+  --bg-input: #3c3c3c;
+  --bg-hover: #2a2d2e;
+  --bg-selection: #264f78;
+  --bg-active: #37373d;
+  --bg-scrollbar: #424242;
+  --bg-scrollbar-hover: #4f4f4f;
+
+  --text-primary: #cccccc;
+  --text-secondary: #858585;
+  --text-active: #ffffff;
+  --text-muted: #6e6e6e;
+
+  --border-default: #3c3c3c;
+  --border-light: #474747;
+
+  --accent-blue: #007acc;
+  --accent-bright: #0098ff;
+  --accent-hover: #094771;
+
+  --success-green: #89d185;
+  --warning-orange: #cca700;
+  --error-red: #f44336;
+
+  --git-modified: #e2c08d;
+  --git-added: #587c0c;
+  --git-deleted: #f44336;
+  --git-untracked: #73c991;
+
+  --titlebar-height: 30px;
+  --menubar-height: 30px;
+  --activitybar-width: 48px;
+  --tab-height: 35px;
+  --statusbar-height: 22px;
+  --panel-header-height: 35px;
+
+  font-family: 'Segoe WPC', 'Segoe UI', system-ui, sans-serif;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+/* Light+ theme */
+[data-theme='light'] {
+  --bg-titlebar: #dddddd;
+  --bg-activitybar: #2c2c2c;
+  --bg-sidebar: #f3f3f3;
+  --bg-editor: #ffffff;
+  --bg-tab-active: #ffffff;
+  --bg-tab-inactive: #ececec;
+  --bg-statusbar: #007acc;
+  --bg-panel: #ffffff;
+  --bg-dropdown: #f3f3f3;
+  --bg-input: #ffffff;
+  --bg-hover: #e8e8e8;
+  --bg-selection: #add6ff;
+  --bg-active: #e4e6f1;
+  --bg-scrollbar: #c1c1c1;
+  --bg-scrollbar-hover: #a1a1a1;
+
+  --text-primary: #333333;
+  --text-secondary: #6e6e6e;
+  --text-active: #000000;
+  --text-muted: #9e9e9e;
+
+  --border-default: #e5e5e5;
+  --border-light: #d4d4d4;
+
+  --accent-hover: #e8e8e8;
+}
+
+/* Monokai theme */
+[data-theme='monokai'] {
+  --bg-editor: #272822;
+  --bg-tab-active: #272822;
+  --bg-sidebar: #1e1f1c;
+  --bg-activitybar: #1e1f1c;
+}
+
+/* Solarized theme */
+[data-theme='solarized'] {
+  --bg-editor: #002b36;
+  --bg-tab-active: #002b36;
+  --bg-sidebar: #073642;
+  --bg-activitybar: #073642;
+  --text-primary: #839496;
+  --text-active: #eee8d5;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-editor);
+  color: var(--text-primary);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--bg-scrollbar);
+  border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--bg-scrollbar-hover);
+}
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Selection */
+::selection {
+  background: var(--bg-selection);
+  color: var(--text-active);
+}
+
+/* Utility classes */
+.codicon {
+  font-family: codicon;
+  font-size: 16px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vscode-button {
+  background: var(--accent-blue);
+  color: white;
+  border: none;
+  padding: 4px 12px;
+  font-size: 12px;
+  cursor: pointer;
+  border-radius: 2px;
+}
+.vscode-button:hover {
+  background: var(--accent-bright);
+}
+.vscode-button.secondary {
+  background: transparent;
+  border: 1px solid var(--border-default);
+  color: var(--text-primary);
+}
+.vscode-button.secondary:hover {
+  background: var(--bg-hover);
+}
+
+.vscode-input {
+  background: var(--bg-input);
+  color: var(--text-primary);
+  border: 1px solid var(--border-default);
+  padding: 4px 8px;
+  font-size: 13px;
+  outline: none;
+  font-family: inherit;
+}
+.vscode-input:focus {
+  border-color: var(--accent-blue);
+}
+
+.vscode-dropdown {
+  background: var(--bg-dropdown);
+  border: 1px solid var(--border-default);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.36);
+  z-index: 1000;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes toastOut {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(20px); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 100ms ease-out forwards;
+}
+.animate-slide-up {
+  animation: slideUp 200ms ease-out forwards;
+}
+.animate-toast-in {
+  animation: toastIn 200ms ease-out forwards;
+}
+.animate-toast-out {
+  animation: toastOut 200ms ease-in forwards;
+}
+
+/* Resizer handles */
+.resizer-vertical {
+  width: 4px;
+  cursor: col-resize;
+  background: transparent;
+  transition: background 150ms;
+}
+.resizer-vertical:hover,
+.resizer-vertical.dragging {
+  background: var(--accent-blue);
+}
+.resizer-horizontal {
+  height: 4px;
+  cursor: row-resize;
+  background: transparent;
+  transition: background 150ms;
+}
+.resizer-horizontal:hover,
+.resizer-horizontal.dragging {
+  background: var(--accent-blue);
+}
+
+/* Terminal specific */
+.terminal-prompt {
+  color: var(--success-green);
+}
+.terminal-path {
+  color: var(--text-primary);
+}
+.terminal-error {
+  color: var(--error-red);
+}
+.terminal-cursor {
+  display: inline-block;
+  width: 8px;
+  height: 15px;
+  background: var(--text-primary);
+  animation: blink 1s step-end infinite;
+  vertical-align: text-bottom;
+}
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+/* Status bar */
+.statusbar-item {
+  padding: 0 8px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  color: white;
+  transition: background 100ms;
+}
+.statusbar-item:hover {
+  background: rgba(255,255,255,0.12);
+}
+
+/* Sidebar section headers */
+.sidebar-header {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 0 12px;
+  height: var(--panel-header-height);
+  display: flex;
+  align-items: center;
+  color: var(--text-secondary);
+  user-select: none;
+}
+
+/* Tab styling */
+.editor-tab {
+  height: var(--tab-height);
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  cursor: pointer;
+  border-right: 1px solid var(--border-default);
+  user-select: none;
+  min-width: 100px;
+  max-width: 200px;
+  flex-shrink: 0;
+  position: relative;
+  background: var(--bg-tab-inactive);
+  color: var(--text-secondary);
+  transition: background 100ms;
+}
+.editor-tab:hover {
+  background: var(--bg-tab-active);
+}
+.editor-tab.active {
+  background: var(--bg-tab-active);
+  color: var(--text-primary);
+  border-top: 1px solid var(--accent-blue);
+}
+.editor-tab .tab-close {
+  opacity: 0;
+  width: 16px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 3px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+.editor-tab:hover .tab-close,
+.editor-tab.active .tab-close {
+  opacity: 1;
+}
+.editor-tab .tab-close:hover {
+  background: var(--error-red);
+  color: white;
+}
+.editor-tab .dirty-indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--warning-orange);
+  flex-shrink: 0;
+}
